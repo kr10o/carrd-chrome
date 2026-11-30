@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /gallery
+
+User-agent: GPTBot
+Allow: /llms.txt
+Allow: /product/
+Allow: /article/
+
+User-agent: ClaudeBot
+Allow: /llms.txt
+Allow: /product/
+Allow: /article/
+
+User-agent: PerplexityBot
+Allow: /llms.txt
+Allow: /product/
+Allow: /article/
+
+Sitemap: https://yourdomain.com/sitemap.xml

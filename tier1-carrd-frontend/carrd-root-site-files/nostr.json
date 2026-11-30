@@ -1,0 +1,12 @@
+{
+  "names": {
+    "_": "0000000000000000000000000000000000000000000000000000000000000000",
+    "studio": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "studio_receipt_verification": {
+    "algorithm": "Ed25519 (TweetNaCl)",
+    "schema_version": "1.0.0",
+    "mock_mode": true,
+    "studio_public_key_hex": "REPLACE_WITH_KEY_GENERATED_IN_CHROME_EXTENSION_STUDIO"
+  }
+}

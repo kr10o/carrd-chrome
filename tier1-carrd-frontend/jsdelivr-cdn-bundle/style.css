@@ -1,0 +1,629 @@
+/* Scoped Storefront, 3D Progressive Fallback & 3-Rail Mock Receipt Styles
+   All rules prefixed with #carrd-app-root or #cs-home-bg-stage to protect Carrd global CSS */
+
+#cs-home-bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(circle at 75% 18%, #10373d 0%, #07090d 68%);
+}
+
+#cs-home-bg-stage .cs-bg-poster,
+#cs-home-bg-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#cs-home-bg-stage canvas {
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#cs-home-bg-stage canvas.is-ready {
+  opacity: 1;
+}
+
+#carrd-app-root {
+  --cs-bg: #07090d;
+  --cs-surface: rgba(14, 20, 29, 0.84);
+  --cs-surface-solid: #0f1620;
+  --cs-elevated: rgba(22, 32, 46, 0.92);
+  --cs-border: rgba(255, 255, 255, 0.11);
+  --cs-border-strong: rgba(94, 234, 212, 0.42);
+  --cs-text: #f8fafc;
+  --cs-muted: #94a3b8;
+  --cs-accent: #2dd4bf;
+  --cs-accent-light: #5eead4;
+  --cs-accent-ink: #041311;
+  --cs-warn: #fbbf24;
+  --cs-radius: 1.125rem;
+
+  position: relative;
+  z-index: 1;
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+  color: var(--cs-text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+#carrd-app-root *,
+#carrd-app-root *::before,
+#carrd-app-root *::after {
+  box-sizing: border-box;
+}
+
+#carrd-app-root .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================================
+   TOP NAVIGATION BAR & PWA / BRIDGE STATUS BANNERS
+   ============================================================================ */
+#carrd-app-root .cs-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  background: var(--cs-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius);
+}
+
+#carrd-app-root .cs-nav-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+#carrd-app-root .cs-pill-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--cs-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--cs-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+#carrd-app-root .cs-pill-btn:hover {
+  border-color: var(--cs-border-strong);
+  background: rgba(45, 212, 191, 0.12);
+}
+
+#carrd-app-root .cs-pill-btn.is-active,
+#carrd-app-root .cs-btn-primary {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: var(--cs-accent-ink);
+  font-weight: 700;
+}
+
+#carrd-app-root .cs-btn-primary {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.15rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+#carrd-app-root .cs-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+#carrd-app-root .cs-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#carrd-app-root .cs-badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: rgba(45, 212, 191, 0.12);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  color: var(--cs-accent-light);
+}
+
+#carrd-app-root .cs-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  border-radius: 0.85rem;
+  background: rgba(45, 212, 191, 0.11);
+  border: 1px solid var(--cs-border-strong);
+  font-size: 0.85rem;
+}
+
+/* ============================================================================
+   TOOLBAR, SEARCH & PROGRESSIVE <SELECT> (WITH FIREFOX FALLBACK)
+   ============================================================================ */
+#carrd-app-root .cs-toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 44rem) {
+  #carrd-app-root .cs-toolbar {
+    grid-template-columns: 1fr;
+  }
+}
+
+#carrd-app-root .cs-input,
+#carrd-app-root .cs-select {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--cs-border);
+  background: var(--cs-surface-solid);
+  color: var(--cs-text);
+  font-size: 0.9rem;
+}
+
+#carrd-app-root .cs-input:focus,
+#carrd-app-root .cs-select:focus {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 1px;
+}
+
+/* Progressive customizable <select> with safe native Firefox fallback */
+@supports (appearance: base-select) {
+  #carrd-app-root .cs-select {
+    appearance: base-select;
+  }
+  #carrd-app-root .cs-select::picker(select) {
+    background: #0f1620;
+    color: #f8fafc;
+    border: 1px solid rgba(94, 234, 212, 0.35);
+    border-radius: 0.75rem;
+    padding: 0.35rem;
+  }
+}
+
+/* ============================================================================
+   SEMANTIC 4-REGION CARDS (:has(), @container, CSS subgrid, Stretched Links)
+   ============================================================================ */
+/* Subgrid aligned multi-column product & article grid */
+#carrd-app-root .cs-grid-subgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  grid-auto-rows: auto;
+  gap: 1.35rem;
+}
+
+#carrd-app-root .cs-grid-subgrid > .cs-card {
+  grid-row: span 4;
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: 0.75rem;
+  padding: 1.15rem;
+  background: var(--cs-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Container-query adaptive cards (used in featured/bento sections without subgrid) */
+#carrd-app-root .cs-grid-adaptive {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.35rem;
+}
+
+#carrd-app-root .cs-grid-adaptive > .cs-card {
+  container-type: inline-size;
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.15rem;
+  background: var(--cs-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius);
+}
+
+@container (min-width: 30rem) {
+  #carrd-app-root .cs-grid-adaptive > .cs-card:has(> :is(img, picture, video, svg, .cs-3d-stage)) {
+    grid-template-columns: minmax(11rem, 40%) 1fr;
+    column-gap: 1.25rem;
+  }
+  #carrd-app-root .cs-grid-adaptive > .cs-card:has(> :is(img, picture, video, svg, .cs-3d-stage)) > :is(img, picture, video, svg, .cs-3d-stage) {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  #carrd-app-root .cs-grid-adaptive > .cs-card:has(> :is(img, picture, video, svg, .cs-3d-stage)) > :not(:is(img, picture, video, svg, .cs-3d-stage)) {
+    grid-column: 2;
+  }
+}
+
+/* Region 1: Media / 3D Stage with Zero-CLS Fallback Poster */
+#carrd-app-root .cs-3d-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background-color: #0b111a;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#carrd-app-root .cs-3d-stage.is-detail {
+  aspect-ratio: 4 / 3;
+  min-height: 20rem;
+}
+
+#carrd-app-root .cs-3d-poster,
+#carrd-app-root .cs-3d-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#carrd-app-root .cs-3d-stage canvas {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+#carrd-app-root .cs-3d-stage canvas.is-ready {
+  opacity: 1;
+}
+
+#carrd-app-root .cs-3d-hud-pill {
+  position: absolute;
+  bottom: 0.55rem;
+  left: 0.55rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(7, 9, 13, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--cs-accent-light);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* Region 2: Card Header / Heading */
+#carrd-app-root .cs-card > header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+#carrd-app-root .cs-card-kicker {
+  font-size: 0.72rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cs-accent-light);
+}
+
+#carrd-app-root .cs-card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--cs-text);
+}
+
+/* Stretched-link clickable card pattern with elevated secondary controls */
+#carrd-app-root .cs-card:has(a.card-link) {
+  position: relative;
+}
+
+#carrd-app-root .cs-card:has(a.card-link):hover {
+  border-color: var(--cs-border-strong);
+  transform: translateY(-2px);
+}
+
+#carrd-app-root .cs-card a.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+#carrd-app-root .cs-card a.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+#carrd-app-root .cs-card:has(a.card-link) :is(a:not(.card-link), button, input, select) {
+  position: relative;
+  z-index: 1;
+}
+
+#carrd-app-root .cs-card a.card-link:focus-visible {
+  outline: none;
+}
+
+#carrd-app-root .cs-card:has(a.card-link:focus-visible) {
+  outline: 2px solid var(--cs-accent-light);
+  outline-offset: 3px;
+}
+
+/* Region 3: Content */
+#carrd-app-root .cs-card > p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--cs-muted);
+}
+
+/* Region 4: Footer */
+#carrd-app-root .cs-card > footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#carrd-app-root .cs-price {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--cs-accent-light);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   CHOICE CARDS (<label class="cs-card">) FOR PAYMENT RAILS & VARIANTS
+   ============================================================================ */
+#carrd-app-root .cs-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem;
+  margin: 0.85rem 0;
+}
+
+#carrd-app-root label.cs-card.cs-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  background: var(--cs-surface-solid);
+  border: 2px solid var(--cs-border);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#carrd-app-root label.cs-card.cs-choice input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#carrd-app-root label.cs-card.cs-choice:has(> :checked) {
+  border-color: var(--cs-accent);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+}
+
+#carrd-app-root label.cs-card.cs-choice:has(> :focus-visible) {
+  outline: 2px solid var(--cs-accent-light);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   DETAIL VIEW, CART DRAWER & 3-RAIL MOCK A4 RECEIPT CARD
+   ============================================================================ */
+#carrd-app-root .cs-panel {
+  background: var(--cs-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+#carrd-app-root .cs-detail-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (max-width: 52rem) {
+  #carrd-app-root .cs-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#carrd-app-root .cs-swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+#carrd-app-root .cs-swatch-btn {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+}
+
+#carrd-app-root .cs-swatch-btn.is-selected {
+  outline: 2px solid var(--cs-accent-light);
+  outline-offset: 2px;
+}
+
+/* 3-Rail Mock Receipt Card */
+#carrd-app-root .cs-receipt-sheet {
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 1rem;
+  padding: 1.75rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+#carrd-app-root .cs-receipt-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+#carrd-app-root .cs-mock-ribbon {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.35rem;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+#carrd-app-root .cs-receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.86rem;
+}
+
+#carrd-app-root .cs-receipt-table th,
+#carrd-app-root .cs-receipt-table td {
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+#carrd-app-root .cs-receipt-table th {
+  background: #f8fafc;
+  font-weight: 700;
+  color: #334155;
+}
+
+#carrd-app-root .cs-codes-trio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+#carrd-app-root .cs-code-box {
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  padding: 0.9rem;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+}
+
+#carrd-app-root .cs-code-box h4 {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+#carrd-app-root .cs-code-render {
+  min-height: 118px;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  padding: 0.45rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e2e8f0;
+}
+
+#carrd-app-root .cs-code-render canvas,
+#carrd-app-root .cs-code-render img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+#carrd-app-root .cs-mono-small {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  word-break: break-all;
+  color: #475569;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #carrd-app-root .cs-receipt-sheet,
+  #carrd-app-root .cs-receipt-sheet * {
+    visibility: visible;
+  }
+  #carrd-app-root .cs-receipt-sheet {
+    position: fixed;
+    inset: 0;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 12mm;
+  }
+  #carrd-app-root .cs-no-print {
+    display: none !important;
+  }
+}

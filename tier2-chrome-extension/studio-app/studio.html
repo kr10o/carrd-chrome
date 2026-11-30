@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carrd Studio — SQLite Vault, 3D Optimizer &amp; AOT Publisher</title>
+  <link rel="stylesheet" href="studio.css" />
+  <!-- Local Three.js 0.186.1 ESM importmap (100% self-contained inside extension package) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../vendor/three/three.module.js",
+      "three/addons/": "../vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="st-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="st-sidebar">
+      <div class="st-brand">
+        <span class="st-brand-dot"></span>
+        <div>
+          <strong>Carrd Studio</strong>
+          <small>MV3 Local Vault &amp; 3D</small>
+        </div>
+      </div>
+
+      <nav class="st-nav" id="st-nav">
+        <button class="st-nav-btn is-active" data-tab="receipts">
+          1. Receipts &amp; Verify <span id="badge-inbox" class="st-badge">0</span>
+        </button>
+        <button class="st-nav-btn" data-tab="orders">
+          2. Orders &amp; 3-Rail Confirm
+        </button>
+        <button class="st-nav-btn" data-tab="crm">
+          3. CRM &amp; Quote Links
+        </button>
+        <button class="st-nav-btn" data-tab="studio3d">
+          4. 3D Products &amp; Posters
+        </button>
+        <button class="st-nav-btn" data-tab="homebg">
+          5. Home 3D Background
+        </button>
+        <button class="st-nav-btn" data-tab="cms">
+          6. CMS, Harvester &amp; AI
+        </button>
+        <button class="st-nav-btn" data-tab="publish">
+          7. GitHub Publish &amp; Vault
+        </button>
+      </nav>
+
+      <div class="st-sidebar-footer">
+        <div class="st-stat-line">
+          <span>SQLite Engine:</span>
+          <strong id="st-sql-status">Booting…</strong>
+        </div>
+        <div class="st-stat-line">
+          <span>Windows Folder Mirror:</span>
+          <strong id="st-fs-status">Not Linked</strong>
+        </div>
+        <button id="btn-link-folder" class="st-btn st-btn-secondary" style="width:100%;margin-top:8px;">
+          Link Local Backup Folder
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="st-main">
+      <header class="st-topbar">
+        <div>
+          <h1 id="st-page-title">Receipts Inbox &amp; Ed25519 Verification</h1>
+          <p id="st-page-sub" class="st-muted">
+            Client-generated A4 PDF receipts verified locally via TweetNaCl Ed25519 &amp; authoritative EUR/VAT recalculation.
+          </p>
+        </div>
+        <div class="st-topbar-actions">
+          <button id="btn-ingest-inbox" class="st-btn st-btn-primary">
+            Ingest Extension Buffer (<span id="top-inbox-count">0</span>)
+          </button>
+          <button id="btn-drain-kv-top" class="st-btn st-btn-secondary">
+            Drain Cloudflare KV
+          </button>
+        </div>
+      </header>
+
+      <div id="st-toast" class="st-toast" hidden></div>
+
+      <!-- TAB 1: RECEIPTS INBOX & CRYPTOGRAPHIC VERIFIER -->
+      <section class="st-view" data-view="receipts">
+        <div class="st-grid-2">
+          <div class="st-card">
+            <h2>Archived Client Receipts</h2>
+            <div id="receipts-table-wrap" class="st-table-wrap"></div>
+          </div>
+          <div class="st-card">
+            <h2>Selected Receipt &amp; 3-Rail Mock Inspection</h2>
+            <div id="receipt-inspector" class="st-inspector">
+              <p class="st-muted">Select any receipt row to inspect its SHA-256 digest, Ed25519 signature status, 14-line HRVHUB30 payload, Revolut URL, and Mock "My ETH Wallet" link.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ORDERS & PAYMENT RECONCILIATION -->
+      <section class="st-view" data-view="orders" hidden>
+        <div class="st-card">
+          <h2>Orders Ledger (Authoritative Local SQLite Totals)</h2>
+          <div id="orders-table-wrap" class="st-table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CRM PIPELINE & {{URL.*}} QUOTE-LINK GENERATOR -->
+      <section class="st-view" data-view="crm" hidden>
+        <div class="st-grid-2">
+          <div class="st-card">
+            <h2>Pre-Filled Carrd Quote Link Builder (<code>{{url.*}}</code>)</h2>
+            <p class="st-muted">
+              Generates a personalized URL that natively hydrates Carrd hero text and <code>#carrd-checkout-form</code> default fields.
+            </p>
+            <div class="st-form-grid">
+              <div>
+                <label class="st-label">Customer Name</label>
+                <input id="ql-name" class="st-input" placeholder="Ivan Horvat" />
+              </div>
+              <div>
+                <label class="st-label">Customer Email</label>
+                <input id="ql-email" class="st-input" placeholder="ivan@example.hr" />
+              </div>
+              <div>
+                <label class="st-label">Product SKU</label>
+                <select id="ql-sku" class="st-input"></select>
+              </div>
+              <div>
+                <label class="st-label">Preferred Mock Rail</label>
+                <select id="ql-rail" class="st-input">
+                  <option value="hub3a">Croatian IBAN (HUB-3A)</option>
+                  <option value="revolut">Revolut QR (@mockstudio)</option>
+                  <option value="eth_wallet">Crypto (My ETH Wallet)</option>
+                </select>
+              </div>
+              <div>
+                <label class="st-label">Language (hreflang)</label>
+                <select id="ql-lang" class="st-input">
+                  <option value="hr">hr (Hrvatski)</option>
+                  <option value="en">en (English)</option>
+                  <option value="de">de (Deutsch)</option>
+                </select>
+              </div>
+              <div>
+                <label class="st-label">Campaign / Ref Tag</label>
+                <input id="ql-ref" class="st-input" value="crm-quote-01" />
+              </div>
+            </div>
+            <div class="st-row" style="margin-top:12px;">
+              <input id="ql-output" class="st-input" readonly />
+              <button id="btn-copy-ql" class="st-btn st-btn-primary">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="st-card">
+            <h2>CRM Contacts &amp; Captured Leads</h2>
+            <div id="crm-table-wrap" class="st-table-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: 3D PRODUCT STUDIO, .GLB BUDGET OPTIMIZER & WEBP POSTER SNAPSHOT -->
+      <section class="st-view" data-view="studio3d" hidden>
+        <div class="st-grid-2">
+          <div class="st-card">
+            <h2>Product Catalog &amp; 3D Asset Optimizer</h2>
+            <div class="st-form-grid">
+              <div>
+                <label class="st-label">Target Product</label>
+                <select id="p3d-product-select" class="st-input"></select>
+              </div>
+              <div>
+                <label class="st-label">Upload Raw <code>.glb</code> Model (Max 800 KB Budget)</label>
+                <input id="p3d-glb-file" type="file" accept=".glb" class="st-input" />
+              </div>
+              <div>
+                <label class="st-label">Or Upload Product Photo (Auto WebP + LQIP)</label>
+                <input id="p3d-img-file" type="file" accept="image/*" class="st-input" />
+              </div>
+              <div>
+                <label class="st-label">Card Auto-Load 3D Policy</label>
+                <select id="p3d-autoload" class="st-input">
+                  <option value="false">Poster First (Load 3D on Detail / Click — Recommended)</option>
+                  <option value="true">Auto-Upgrade in Grid on Viewport Entry</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="p3d-budget-meter" class="st-meter-box" style="margin-top:12px;">
+              <strong>Payload Budget Status:</strong>
+              <span id="p3d-budget-text" class="st-muted">Select a product or upload a .glb / image file.</span>
+            </div>
+
+            <div class="st-row" style="margin-top:12px;">
+              <button id="btn-p3d-snapshot" class="st-btn st-btn-primary">
+                Capture Exact-Match WebP Fallback Poster + LQIP
+              </button>
+              <button id="btn-p3d-save" class="st-btn st-btn-secondary">
+                Save Assets to Staging
+              </button>
+            </div>
+          </div>
+
+          <div class="st-card">
+            <h2>Live Three.js 0.186.1 Product Viewport &amp; Poster Preview</h2>
+            <div id="p3d-canvas-host" class="st-3d-viewport"></div>
+            <div class="st-row" style="margin-top:10px;">
+              <span class="st-muted">Generated WebP Poster + LQIP Preview:</span>
+              <img id="p3d-poster-preview" class="st-thumb-preview" alt="Fallback poster preview" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: LANDING / HOME INTERACTIVE 3D BACKGROUND EDITOR -->
+      <section class="st-view" data-view="homebg" hidden>
+        <div class="st-grid-2">
+          <div class="st-card">
+            <h2>Landing / Home Interactive 3D Background Editor</h2>
+            <div class="st-form-grid">
+              <div>
+                <label class="st-label">Background Mode</label>
+                <select id="hbg-mode" class="st-input">
+                  <option value="ProceduralAuroraMesh">ProceduralAuroraMesh (0 KB Geometry)</option>
+                  <option value="GlbEnvironment">GlbEnvironment (Custom Uploaded .glb)</option>
+                </select>
+              </div>
+              <div>
+                <label class="st-label">Upload Background <code>.glb</code> (Max 1.2 MB Budget)</label>
+                <input id="hbg-glb-file" type="file" accept=".glb" class="st-input" />
+              </div>
+              <div>
+                <label class="st-label">Primary Color</label>
+                <input id="hbg-primary" type="color" class="st-input" value="#0f766e" />
+              </div>
+              <div>
+                <label class="st-label">Key Light Color</label>
+                <input id="hbg-key" type="color" class="st-input" value="#2dd4bf" />
+              </div>
+              <div>
+                <label class="st-label">Rotation Speed</label>
+                <input id="hbg-speed" type="number" step="0.02" class="st-input" value="0.18" />
+              </div>
+              <div>
+                <label class="st-label">Pointer Parallax</label>
+                <input id="hbg-parallax" type="number" step="0.05" class="st-input" value="0.32" />
+              </div>
+              <div>
+                <label class="st-label">Target FPS Cap</label>
+                <select id="hbg-fps" class="st-input">
+                  <option value="30">30 FPS (Battery Saver)</option>
+                  <option value="45" selected>45 FPS (Balanced)</option>
+                  <option value="60">60 FPS (Smooth)</option>
+                </select>
+              </div>
+              <div>
+                <label class="st-label">Wireframe Overlay</label>
+                <select id="hbg-wireframe" class="st-input">
+                  <option value="true" selected>Enabled</option>
+                  <option value="false">Solid PBR</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="st-row" style="margin-top:12px;">
+              <button id="btn-hbg-capture" class="st-btn st-btn-primary">
+                Capture Home Fallback Poster (.webp) &amp; Save Config
+              </button>
+            </div>
+          </div>
+
+          <div class="st-card">
+            <h2>Live Home Background Preview</h2>
+            <div id="hbg-canvas-host" class="st-3d-viewport"></div>
+            <div class="st-row" style="margin-top:10px;">
+              <span class="st-muted">Instant Frame-0 WebP Fallback Poster:</span>
+              <img id="hbg-poster-preview" class="st-thumb-preview" alt="Home background fallback poster" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: CMS CATALOG, PULL-ONLY #GALLERY SANITIZER & GEMINI AI AUTOFILL -->
+      <section class="st-view" data-view="cms" hidden>
+        <div class="st-grid-2">
+          <div class="st-card">
+            <h2>Add / Edit Storefront Product</h2>
+            <div class="st-form-grid">
+              <div>
+                <label class="st-label">Title</label>
+                <input id="cms-title" class="st-input" placeholder="Modular 3D Card Pack" />
+              </div>
+              <div>
+                <label class="st-label">Slug</label>
+                <input id="cms-slug" class="st-input" placeholder="modular-3d-card-pack" />
+              </div>
+              <div>
+                <label class="st-label">Category</label>
+                <input id="cms-cat" class="st-input" value="templates" />
+              </div>
+              <div>
+                <label class="st-label">SKU</label>
+                <input id="cms-sku" class="st-input" placeholder="MOD-3D-01" />
+              </div>
+              <div>
+                <label class="st-label">Price (EUR)</label>
+                <input id="cms-price" type="number" step="0.01" class="st-input" value="29.00" />
+              </div>
+              <div>
+                <label class="st-label">Fallback Poster URL (Clean .webp/.jpg)</label>
+                <input id="cms-poster-url" class="st-input" placeholder="https://..." />
+              </div>
+            </div>
+            <label class="st-label">Short Description</label>
+            <textarea id="cms-desc" class="st-input" rows="3"></textarea>
+            <div class="st-row" style="margin-top:10px;">
+              <button id="btn-cms-save-prod" class="st-btn st-btn-primary">Save Product to SQLite</button>
+              <button id="btn-ai-autofill" class="st-btn st-btn-secondary">Gemini AI Autofill Empty Fields</button>
+            </div>
+          </div>
+
+          <div class="st-card">
+            <h2>Pull-Only Published Carrd Harvester &amp; <code>#gallery</code> Cleaner</h2>
+            <p class="st-muted">
+              Fetches your public published Carrd URL (zero login scraping), extracts <code>#section</code> Markdown, and strips <code>?v=...</code> cache-busters from <code>#gallery</code> image URLs.
+            </p>
+            <div class="st-row">
+              <input id="harv-url" class="st-input" placeholder="https://your-studio.carrd.co" />
+              <button id="btn-harvest-run" class="st-btn st-btn-primary">Harvest Public Site</button>
+            </div>
+            <pre id="harv-output" class="st-code-box" style="margin-top:10px;">Ready to scan published Carrd sections &amp; #gallery images.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: AOT COMPILER, GITHUB/JSDELIVR PUBLISHER & VAULT BACKUP -->
+      <section class="st-view" data-view="publish" hidden>
+        <div class="st-grid-2">
+          <div class="st-card">
+            <h2>GitHub &amp; jsDelivr Release Publisher</h2>
+            <label class="st-label">GitHub Owner / Username</label>
+            <input id="pub-gh-owner" class="st-input" placeholder="YOUR_GH_USER" />
+
+            <label class="st-label">GitHub Repository Name</label>
+            <input id="pub-gh-repo" class="st-input" placeholder="YOUR_GH_REPO" />
+
+            <label class="st-label">Branch or Release Tag (e.g. main or v1.0.1)</label>
+            <input id="pub-gh-ref" class="st-input" value="main" />
+
+            <label class="st-label">GitHub Fine-Grained PAT (<code>contents:write</code>)</label>
+            <input id="pub-gh-token" type="password" class="st-input" placeholder="Stored strictly in chrome.storage.local" />
+
+            <label class="st-label">Optional Gemini API Key (Live Model Discovery)</label>
+            <input id="pub-gemini-key" type="password" class="st-input" placeholder="AIza..." />
+
+            <div class="st-row" style="margin-top:12px;">
+              <button id="btn-save-pub-cfg" class="st-btn st-btn-secondary">Save Credentials</button>
+              <button id="btn-compile-publish" class="st-btn st-btn-primary">
+                Compile AOT Manifests &amp; Push to GitHub + Purge jsDelivr
+              </button>
+            </div>
+            <pre id="pub-log" class="st-code-box" style="margin-top:10px;">Idle.</pre>
+          </div>
+
+          <div class="st-card">
+            <h2>Studio Ed25519 Keypair &amp; SQLite Vault Backup</h2>
+            <p class="st-muted">
+              Export your Studio Ed25519 public key into Carrd's <code>/nostr.json</code> slot or download a full binary backup of your local SQLite database.
+            </p>
+            <label class="st-label">Studio Ed25519 Public Key (for <code>/nostr.json</code>)</label>
+            <input id="vault-pubkey" class="st-input" readonly />
+            <div class="st-row" style="margin-top:12px;">
+              <button id="btn-copy-nostr" class="st-btn st-btn-secondary">Copy /nostr.json Snippet</button>
+              <button id="btn-export-sqlite" class="st-btn st-btn-primary">Download vault.sqlite Backup</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Local UMD vendor scripts (100% self-contained inside extension package) -->
+  <script src="../vendor/sql-wasm.js"></script>
+  <script src="../vendor/tweetnacl.min.js"></script>
+  <script src="../vendor/lunr.min.js"></script>
+  <script src="../vendor/dompurify.min.js"></script>
+  <script src="../vendor/marked.min.js"></script>
+  <script type="module" src="studio-app.js"></script>
+</body>
+</html>

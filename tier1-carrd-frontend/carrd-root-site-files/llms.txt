@@ -1,0 +1,24 @@
+# Studio Architecture Store
+
+> Interactive 3D Carrd.co Pro Plus storefront running a Lean 3-Tier architecture with Workbox v7.4.1 PWA caching, Three.js 0.186.1 optimized .glb product views with instant WebP fallback posters, and client-side A4 PDF receipt generation (Mock Croatian HUB-3A Scan-n-Pay, Mock Revolut QR, and Mock "My ETH Wallet" QR).
+
+## Canonical Endpoints
+- Storefront: https://yourdomain.com/
+- Sitemap: https://yourdomain.com/sitemap.xml
+- Studio Contact Card: https://yourdomain.com/vcard.vcf
+- Verification Key: https://yourdomain.com/nostr.json
+
+## Featured Products
+- [Modular Carrd Section Kit](https://yourdomain.com/product/carrd-pro-section-kit): 25.00 EUR — Responsive dark-glass 4-region card system with interactive 3D preview.
+- [Cloudflare Free Edge SEO Starter](https://yourdomain.com/product/edge-seo-starter-pack): 49.99 EUR — Paste-only HTMLRewriter SEO relay on Cloudflare Free Tier with 0 KV page reads.
+- [Studio Print & Foil Sample Box](https://yourdomain.com/product/print-finishing-bundle): 19.50 EUR — Physical 350gsm matte lamination and foil sample deck shipped from Croatia.
+
+## Articles
+
+<!-- POST_START slug="lean-3tier-carrd-3d-architecture" title="Lean 3-Tier Carrd.co + Three.js + Workbox Architecture" date="2026-11-30" summary="How to run interactive 3D e-commerce, client-side HUB-3A/Revolut/ETH receipts, and clean SSR SEO with ~2% Cloudflare usage." -->
+## Why Lean 3-Tier Works at 0 EUR/month Cloud Cost
+
+By placing heavy 3D asset optimization, SQLite CRM storage, and AOT SEO compilation inside a self-contained Manifest V3 Chrome Extension and serving optimized `.glb` meshes and `.webp` posters from GitHub + jsDelivr, your Cloudflare Registrar custom domain only runs a ~180-line paste-only `HTMLRewriter` relay and a temporary KV drop-box.
+
+Every product displays an exact-match `.webp` fallback poster at 0.00 CLS before progressively upgrading to interactive Three.js WebGL on capable devices.
+<!-- POST_END -->

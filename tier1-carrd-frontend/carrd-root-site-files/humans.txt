@@ -1,0 +1,10 @@
+/* TEAM */
+Studio: MOCK STUDIO d.o.o.
+Location: Koprivnica, Croatia
+Site: https://yourdomain.com
+
+/* STACK */
+Frontend: Carrd.co Pro Plus, Vue 3.5.44, Three.js 0.186.1 ESM, Workbox 7.4.1
+Receipts: jsPDF 4.2.1, bwip-js 4.5.1 (HRVHUB30), QRCode.js 1.0.0, TweetNaCl 1.0.2
+Control Plane: Manifest V3 Chrome Extension (userScripts API, sql.js 1.15.1 WASM)
+Edge Relay: Cloudflare Workers Free Tier + Cloudflare Registrar Custom Domain

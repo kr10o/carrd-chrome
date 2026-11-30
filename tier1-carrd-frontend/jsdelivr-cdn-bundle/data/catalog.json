@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-11-30T14:00:00Z",
+  "payment_config": {
+    "is_mock": true,
+    "merchant_name": "MOCK STUDIO d.o.o.",
+    "merchant_street": "Ulica Primjera 10",
+    "merchant_city": "48000 Koprivnica",
+    "merchant_oib": "12345678901",
+    "merchant_iban": "HR1210010051863000160",
+    "hub3_model": "HR00",
+    "hub3_purpose": "OTHR",
+    "revolut_handle": "mockstudio",
+    "eth_wallet_label": "My ETH Wallet (MOCK)",
+    "eth_wallet_address": "0x71C7656EC7ab88b098defB751B7401B5f6d8976F",
+    "eth_chain_id": "1",
+    "eth_explorer_base": "https://etherscan.io/address/",
+    "eth_eur_rate": "3200.00",
+    "vat_rate_percent": 25
+  },
+  "products": [
+    {
+      "id": "prod_01",
+      "slug": "carrd-pro-section-kit",
+      "title": "Modular Carrd 3D Section Kit",
+      "category": "templates",
+      "short_description": "Responsive dark-glass 4-region card system with interactive Three.js .glb preview and instant WebP poster fallback.",
+      "price_cents": 2500,
+      "currency": "EUR",
+      "poster_webp_url": "https://cdn.jsdelivr.net/gh/YOUR_GH_USER/YOUR_GH_REPO@v1.0.0/jsdelivr-cdn-bundle/assets/posters/section-kit-poster.webp",
+      "lqip_data_url": "data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=",
+      "glb_url": "https://cdn.jsdelivr.net/gh/YOUR_GH_USER/YOUR_GH_REPO@v1.0.0/jsdelivr-cdn-bundle/assets/models/section-kit.glb",
+      "autoload_card_3d": false,
+      "image_alt": "Modular Carrd 3D Section Kit dark glass preview",
+      "swatches": [
+        { "name": "Teal Glow", "hex": "#2dd4bf" },
+        { "name": "Cobalt", "hex": "#38bdf8" },
+        { "name": "Obsidian", "hex": "#1e293b" }
+      ],
+      "variants": [
+        { "id": "var_01_std", "sku": "SEC-KIT-STD", "label": "Single Site License", "price_cents": 2500 },
+        { "id": "var_01_pro", "sku": "SEC-KIT-PRO", "label": "Unlimited Agency", "price_cents": 5900 }
+      ]
+    },
+    {
+      "id": "prod_02",
+      "slug": "edge-seo-starter-pack",
+      "title": "Cloudflare Free Edge SEO Starter",
+      "category": "templates",
+      "short_description": "Paste-only HTMLRewriter SEO relay for Cloudflare Registrar domains with 0 KV page reads and Workbox v7.4.1 PWA.",
+      "price_cents": 4999,
+      "currency": "EUR",
+      "poster_webp_url": "https://cdn.jsdelivr.net/gh/YOUR_GH_USER/YOUR_GH_REPO@v1.0.0/jsdelivr-cdn-bundle/assets/posters/seo-starter-poster.webp",
+      "lqip_data_url": "data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=",
+      "glb_url": "https://cdn.jsdelivr.net/gh/YOUR_GH_USER/YOUR_GH_REPO@v1.0.0/jsdelivr-cdn-bundle/assets/models/edge-node.glb",
+      "autoload_card_3d": false,
+      "image_alt": "Cloudflare Free Edge SEO Starter 3D node preview",
+      "swatches": [
+        { "name": "Emerald", "hex": "#10b981" },
+        { "name": "Amber", "hex": "#f59e0b" }
+      ],
+      "variants": [
+        { "id": "var_02_std", "sku": "SEO-PACK-STD", "label": "Complete Worker + Schema", "price_cents": 4999 }
+      ]
+    },
+    {
+      "id": "prod_03",
+      "slug": "print-finishing-bundle",
+      "title": "Studio Print & Foil Sample Box",
+      "category": "physical",
+      "short_description": "Physical 350gsm matte lamination, hot foil, and UV spot varnish reference deck shipped from Koprivnica, Croatia.",
+      "price_cents": 1950,
+      "currency": "EUR",
+      "poster_webp_url": "https://cdn.jsdelivr.net/gh/YOUR_GH_USER/YOUR_GH_REPO@v1.0.0/jsdelivr-cdn-bundle/assets/posters/print-box-poster.webp",
+      "lqip_data_url": "data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=",
+      "glb_url": "https://cdn.jsdelivr.net/gh/YOUR_GH_USER/YOUR_GH_REPO@v1.0.0/jsdelivr-cdn-bundle/assets/models/sample-box.glb",
+      "autoload_card_3d": false,
+      "image_alt": "Studio Print and Foil Sample Box 3D preview",
+      "swatches": [
+        { "name": "Matte Black", "hex": "#0f172a" },
+        { "name": "Warm Ivory", "hex": "#f1f5f9" }
+      ],
+      "variants": [
+        { "id": "var_03_std", "sku": "PRINT-BOX-HR", "label": "Sample Box (EU Shipping)", "price_cents": 1950 }
+      ]
+    }
+  ]
+}

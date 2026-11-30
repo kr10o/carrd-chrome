@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carrd Studio Side Panel</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="sp-header">
+    <div>
+      <h1>Carrd Studio MV3</h1>
+      <span class="sp-sub">Control Plane · Receipts · 3D &amp; SEO</span>
+    </div>
+    <button id="btn-open-studio" class="sp-btn-primary">Open Full Studio ↗</button>
+  </header>
+
+  <main class="sp-main">
+    <!-- Chrome 138+ Allow User Scripts Opt-In Guard Banner -->
+    <section id="userscripts-warning" class="sp-alert" hidden>
+      <strong>Action Required: Enable User Scripts</strong>
+      <p>
+        Chrome 138+ requires enabling <b>Allow User Scripts</b> on this extension's details page so the isolated
+        <code>carrd-bridge-world</code> relay and Admin HUD can run.
+      </p>
+      <div class="sp-row">
+        <button id="btn-open-ext-settings" class="sp-btn-secondary">Open Extension Settings</button>
+        <button id="btn-retry-bridge" class="sp-btn-primary">Re-Check</button>
+      </div>
+    </section>
+
+    <!-- Status Overview -->
+    <section class="sp-card">
+      <div class="sp-kv-row">
+        <span>Isolated Bridge World</span>
+        <strong id="status-bridge" class="sp-pill">Checking…</strong>
+      </div>
+      <div class="sp-kv-row">
+        <span>Pending Vault Inbox</span>
+        <strong id="status-inbox-count">0</strong>
+      </div>
+      <div class="sp-kv-row">
+        <span>Last KV Drop-Box Drain</span>
+        <span id="status-last-drain" class="sp-muted">Never</span>
+      </div>
+      <div class="sp-row" style="margin-top:10px;">
+        <button id="btn-drain-kv" class="sp-btn-primary" style="flex:1;">Drain Cloudflare KV Now</button>
+        <button id="btn-toggle-hud" class="sp-btn-secondary">Live HUD</button>
+      </div>
+      <p id="status-feedback" class="sp-feedback"></p>
+    </section>
+
+    <!-- Recent Receipts & Leads Buffer -->
+    <section class="sp-card">
+      <div class="sp-section-head">
+        <h2>Incoming Receipts &amp; Leads</h2>
+        <button id="btn-refresh-inbox" class="sp-btn-ghost">Refresh</button>
+      </div>
+      <div id="inbox-list" class="sp-list">
+        <p class="sp-muted">No unarchived receipts in buffer.</p>
+      </div>
+    </section>
+
+    <!-- Quick Cloudflare & Domain Settings -->
+    <section class="sp-card">
+      <h2>Edge Drop-Box &amp; Domain Config</h2>
+      <label class="sp-label">Custom Domain (Cloudflare Registrar)</label>
+      <input id="cfg-domain" class="sp-input" placeholder="yourdomain.com" />
+
+      <label class="sp-label">Cloudflare Account ID</label>
+      <input id="cfg-cf-account" class="sp-input" placeholder="32-char Cloudflare Account ID" />
+
+      <label class="sp-label">DROPBOX_KV Namespace ID</label>
+      <input id="cfg-cf-kv" class="sp-input" placeholder="32-char KV Namespace ID" />
+
+      <label class="sp-label">Cloudflare API Token (KV Read/Write)</label>
+      <input id="cfg-cf-token" type="password" class="sp-input" placeholder="Stored strictly in chrome.storage.local" />
+
+      <label class="sp-check">
+        <input id="cfg-auto-pdf" type="checkbox" checked />
+        <span>Auto-save incoming buyer PDFs to Downloads</span>
+      </label>
+
+      <button id="btn-save-settings" class="sp-btn-primary" style="width:100%;margin-top:8px;">
+        Save &amp; Bind Bridge Origin
+      </button>
+    </section>
+  </main>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

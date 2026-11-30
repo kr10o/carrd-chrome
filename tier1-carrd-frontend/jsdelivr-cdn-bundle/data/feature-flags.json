@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-11-30T14:00:00Z",
+  "flags": {
+    "three_home_bg": true,
+    "three_product_viewers": true,
+    "hub3a_mock_rail": true,
+    "revolut_mock_rail": true,
+    "eth_wallet_mock_rail": true,
+    "workbox_bg_sync": true,
+    "promo_banner": false
+  },
+  "experiments": {
+    "checkout_cta_copy": {
+      "enabled": true,
+      "split_ratio": 0.5,
+      "variants": {
+        "A": "Generate A4 PDF Receipt & Send to Studio",
+        "B": "Download Instant 3-Rail Receipt PDF"
+      }
+    }
+  }
+}

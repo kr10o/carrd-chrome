@@ -1,0 +1,357 @@
+{
+  "version": "2.3.9",
+  "fields": [
+    "title",
+    "category",
+    "short_description"
+  ],
+  "fieldVectors": [
+    [
+      "title/carrd-pro-section-kit",
+      [0, 0.693147, 1, 0.287682, 2, 0.693147, 3, 0.693147, 4, 0.693147]
+    ],
+    [
+      "category/carrd-pro-section-kit",
+      [5, 0.287682]
+    ],
+    [
+      "short_description/carrd-pro-section-kit",
+      [2, 0.451985, 6, 0.451985, 7, 0.451985, 8, 0.451985, 9, 0.451985, 10, 0.451985, 11, 0.451985, 12, 0.451985]
+    ],
+    [
+      "title/edge-seo-starter-pack",
+      [13, 0.693147, 14, 0.693147, 15, 0.693147, 16, 0.693147, 17, 0.693147]
+    ],
+    [
+      "category/edge-seo-starter-pack",
+      [5, 0.287682]
+    ],
+    [
+      "short_description/edge-seo-starter-pack",
+      [16, 0.451985, 18, 0.451985, 19, 0.451985, 20, 0.451985, 21, 0.451985, 22, 0.451985, 23, 0.451985]
+    ],
+    [
+      "title/print-finishing-bundle",
+      [24, 0.693147, 25, 0.693147, 26, 0.693147, 27, 0.693147, 28, 0.693147]
+    ],
+    [
+      "category/print-finishing-bundle",
+      [29, 0.693147]
+    ],
+    [
+      "short_description/print-finishing-bundle",
+      [25, 0.451985, 26, 0.451985, 27, 0.451985, 30, 0.451985, 31, 0.451985, 32, 0.451985, 33, 0.451985]
+    ]
+  ],
+  "invertedIndex": [
+    [
+      "3d",
+      {
+        "_index": 2,
+        "title": { "carrd-pro-section-kit": {} },
+        "category": {},
+        "short_description": { "carrd-pro-section-kit": {} }
+      }
+    ],
+    [
+      "box",
+      {
+        "_index": 28,
+        "title": { "print-finishing-bundle": {} },
+        "category": {},
+        "short_description": {}
+      }
+    ],
+    [
+      "card",
+      {
+        "_index": 8,
+        "title": {},
+        "category": {},
+        "short_description": { "carrd-pro-section-kit": {} }
+      }
+    ],
+    [
+      "carrd",
+      {
+        "_index": 1,
+        "title": { "carrd-pro-section-kit": {} },
+        "category": {},
+        "short_description": {}
+      }
+    ],
+    [
+      "cloudflar",
+      {
+        "_index": 13,
+        "title": { "edge-seo-starter-pack": {} },
+        "category": {},
+        "short_description": {}
+      }
+    ],
+    [
+      "croatia",
+      {
+        "_index": 33,
+        "title": {},
+        "category": {},
+        "short_description": { "print-finishing-bundle": {} }
+      }
+    ],
+    [
+      "dark",
+      {
+        "_index": 6,
+        "title": {},
+        "category": {},
+        "short_description": { "carrd-pro-section-kit": {} }
+      }
+    ],
+    [
+      "domain",
+      {
+        "_index": 21,
+        "title": {},
+        "category": {},
+        "short_description": { "edge-seo-starter-pack": {} }
+      }
+    ],
+    [
+      "edg",
+      {
+        "_index": 15,
+        "title": { "edge-seo-starter-pack": {} },
+        "category": {},
+        "short_description": {}
+      }
+    ],
+    [
+      "fallback",
+      {
+        "_index": 12,
+        "title": {},
+        "category": {},
+        "short_description": { "carrd-pro-section-kit": {} }
+      }
+    ],
+    [
+      "finish",
+      {
+        "_index": 26,
+        "title": { "print-finishing-bundle": {} },
+        "category": {},
+        "short_description": { "print-finishing-bundle": {} }
+      }
+    ],
+    [
+      "foil",
+      {
+        "_index": 27,
+        "title": { "print-finishing-bundle": {} },
+        "category": {},
+        "short_description": { "print-finishing-bundle": {} }
+      }
+    ],
+    [
+      "free",
+      {
+        "_index": 14,
+        "title": { "edge-seo-starter-pack": {} },
+        "category": {},
+        "short_description": {}
+      }
+    ],
+    [
+      "glass",
+      {
+        "_index": 7,
+        "title": {},
+        "category": {},
+        "short_description": { "carrd-pro-section-kit": {} }
+      }
+    ],
+    [
+      "glb",
+      {
+        "_index": 10,
+        "title": {},
+        "category": {},
+        "short_description": { "carrd-pro-section-kit": {} }
+      }
+    ],
+    [
+      "htmlrewrit",
+      {
+        "_index": 18,
+        "title": {},
+        "category": {},
+        "short_description": { "edge-seo-starter-pack": {} }
+      }
+    ],
+    [
+      "kit",
+      {
+        "_index": 4,
+        "title": { "carrd-pro-section-kit": {} },
+        "category": {},
+        "short_description": {}
+      }
+    ],
+    [
+      "koprivnica",
+      {
+        "_index": 32,
+        "title": {},
+        "category": {},
+        "short_description": { "print-finishing-bundle": {} }
+      }
+    ],
+    [
+      "lamin",
+      {
+        "_index": 30,
+        "title": {},
+        "category": {},
+        "short_description": { "print-finishing-bundle": {} }
+      }
+    ],
+    [
+      "modular",
+      {
+        "_index": 0,
+        "title": { "carrd-pro-section-kit": {} },
+        "category": {},
+        "short_description": {}
+      }
+    ],
+    [
+      "pack",
+      {
+        "_index": 17,
+        "title": { "edge-seo-starter-pack": {} },
+        "category": {},
+        "short_description": {}
+      }
+    ],
+    [
+      "physic",
+      {
+        "_index": 29,
+        "title": {},
+        "category": { "print-finishing-bundle": {} },
+        "short_description": {}
+      }
+    ],
+    [
+      "poster",
+      {
+        "_index": 11,
+        "title": {},
+        "category": {},
+        "short_description": { "carrd-pro-section-kit": {} }
+      }
+    ],
+    [
+      "print",
+      {
+        "_index": 25,
+        "title": { "print-finishing-bundle": {} },
+        "category": {},
+        "short_description": { "print-finishing-bundle": {} }
+      }
+    ],
+    [
+      "pwa",
+      {
+        "_index": 23,
+        "title": {},
+        "category": {},
+        "short_description": { "edge-seo-starter-pack": {} }
+      }
+    ],
+    [
+      "registrar",
+      {
+        "_index": 20,
+        "title": {},
+        "category": {},
+        "short_description": { "edge-seo-starter-pack": {} }
+      }
+    ],
+    [
+      "relai",
+      {
+        "_index": 19,
+        "title": {},
+        "category": {},
+        "short_description": { "edge-seo-starter-pack": {} }
+      }
+    ],
+    [
+      "section",
+      {
+        "_index": 3,
+        "title": { "carrd-pro-section-kit": {} },
+        "category": {},
+        "short_description": {}
+      }
+    ],
+    [
+      "seo",
+      {
+        "_index": 16,
+        "title": { "edge-seo-starter-pack": {} },
+        "category": {},
+        "short_description": { "edge-seo-starter-pack": {} }
+      }
+    ],
+    [
+      "studio",
+      {
+        "_index": 24,
+        "title": { "print-finishing-bundle": {} },
+        "category": {},
+        "short_description": {}
+      }
+    ],
+    [
+      "templat",
+      {
+        "_index": 5,
+        "title": {},
+        "category": { "carrd-pro-section-kit": {}, "edge-seo-starter-pack": {} },
+        "short_description": {}
+      }
+    ],
+    [
+      "three",
+      {
+        "_index": 9,
+        "title": {},
+        "category": {},
+        "short_description": { "carrd-pro-section-kit": {} }
+      }
+    ],
+    [
+      "varnish",
+      {
+        "_index": 31,
+        "title": {},
+        "category": {},
+        "short_description": { "print-finishing-bundle": {} }
+      }
+    ],
+    [
+      "workbox",
+      {
+        "_index": 22,
+        "title": {},
+        "category": {},
+        "short_description": { "edge-seo-starter-pack": {} }
+      }
+    ]
+  ],
+  "pipeline": [
+    "stemmer"
+  ]
+}

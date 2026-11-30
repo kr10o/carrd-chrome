@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Studio;Mock;;;
+FN:MOCK STUDIO d.o.o.
+ORG:MOCK STUDIO d.o.o. (Test Entity)
+TITLE:Design & Full-Stack Web Studio
+ADR;TYPE=WORK:;;Ulica Primjera 10;Koprivnica;;48000;Croatia
+TEL;TYPE=WORK,VOICE:+38548000000
+EMAIL;TYPE=PREF,INTERNET:mock-orders@yourdomain.com
+URL:https://yourdomain.com
+NOTE:MOCK STUDIO TEST CONTACT - IBAN HR1210010051863000160 - Revolut @mockstudio
+END:VCARD

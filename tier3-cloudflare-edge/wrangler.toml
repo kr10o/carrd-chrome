@@ -1,0 +1,28 @@
+name = "carrd-lean-3tier-relay"
+main = "src/worker.js"
+compatibility_date = "2026-11-15"
+workers_dev = false
+
+# Custom Domain bought on Cloudflare Registrar (Auto DNS + Universal SSL + Free caches.default)
+routes = [
+  { pattern = "beat-battle-royale.com", custom_domain = true },
+  { pattern = "www.beat-battle-royale.com", custom_domain = true }
+]
+
+# Single Free Tier KV Namespace — Used ONLY for POST /api/drop (0 KV reads on storefront page views!)
+# Provision with: npx wrangler kv namespace create DROPBOX_KV
+[[kv_namespaces]]
+binding = "DROPBOX_KV"
+id = "c2df8aa9d1344a6284d5149ded3ab02d"
+
+[vars]
+# Publish your Carrd site strictly to its .carrd.co subdomain (prevents custom-domain proxy loops)
+CARRD_ORIGIN = "https://beat-battle-royale.carrd.co"
+SITE_DOMAIN = "beat-battle-royale.com"
+SITE_NAME = "Studio Architecture Store"
+
+# jsDelivr base URL pointing to your immutable GitHub release tag (@v1.0.0) or @main during dev
+JSDELIVR_DATA_BASE = "https://cdn.jsdelivr.net/gh/YOUR_GH_USER/YOUR_GH_REPO@v1.0.0/jsdelivr-cdn-bundle/data"
+
+# Optional: Set Cloudflare Turnstile secret via CLI to validate remote buyer /api/drop submissions:
+# npx wrangler secret put TURNSTILE_SECRET_KEY

@@ -1,0 +1,11 @@
+robots=noindex, nofollow
+theme-color=#07090d
+color-scheme=dark
+apple-mobile-web-app-capable=yes
+apple-mobile-web-app-status-bar-style=black-translucent
+referrer=strict-origin-when-cross-origin
+og:site_name=Studio Architecture Store
+og:type=website
+og:title=Studio Architecture Store — Interactive 3D E-Commerce & CMS
+og:description=Interactive 3D Carrd storefront with instant Croatian HUB-3A, Revolut QR, and ETH Wallet client-side receipts.
+google-site-verification=REPLACE_WITH_GOOGLE_SEARCH_CONSOLE_TOKEN

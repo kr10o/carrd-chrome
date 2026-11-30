@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "mode": "ProceduralAuroraMesh",
+  "glb_url": "https://cdn.jsdelivr.net/gh/YOUR_GH_USER/YOUR_GH_REPO@v1.0.0/jsdelivr-cdn-bundle/assets/models/home-hero.glb",
+  "fallback_poster_url": "https://cdn.jsdelivr.net/gh/YOUR_GH_USER/YOUR_GH_REPO@v1.0.0/jsdelivr-cdn-bundle/assets/posters/home-bg-poster.webp",
+  "primary_color": "#0f766e",
+  "emissive_color": "#042f2e",
+  "wireframe": true,
+  "rotation_speed": 0.18,
+  "pointer_parallax": 0.32,
+  "target_fps": 45,
+  "max_dpr": 1.5,
+  "exposure": 1.15,
+  "camera": {
+    "fov": 42,
+    "x": 0,
+    "y": 0.25,
+    "z": 4.6
+  },
+  "lights": {
+    "ambient_color": "#1e293b",
+    "ambient_intensity": 1.4,
+    "key_color": "#2dd4bf",
+    "key_intensity": 2.4,
+    "rim_color": "#38bdf8",
+    "rim_intensity": 1.6
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "policy": "Chrome Web Store MV3 Self-Contained Bundle (Zero Remote Scripts)",
+  "last_verified_utc": "PENDING_SYNC_RUN",
+  "libraries": [
+    {
+      "id": "sql-wasm-js",
+      "name": "sql.js",
+      "version": "1.15.1",
+      "local_path": "vendor/sql-wasm.js",
+      "source_url": "https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.15.1/sql-wasm.js",
+      "bytes": 0,
+      "sha256": "PENDING_SYNC_RUN"
+    },
+    {
+      "id": "sql-wasm-binary",
+      "name": "sql.js WASM",
+      "version": "1.15.1",
+      "local_path": "vendor/sql-wasm.wasm",
+      "source_url": "https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.15.1/sql-wasm.wasm",
+      "bytes": 0,
+      "sha256": "PENDING_SYNC_RUN"
+    },
+    {
+      "id": "tweetnacl",
+      "name": "TweetNaCl",
+      "version": "1.0.2",
+      "local_path": "vendor/tweetnacl.min.js",
+      "source_url": "https://cdnjs.cloudflare.com/ajax/libs/tweetnacl/1.0.2/nacl-fast.min.js",
+      "bytes": 0,
+      "sha256": "PENDING_SYNC_RUN"
+    },
+    {
+      "id": "lunr",
+      "name": "Lunr.js",
+      "version": "2.3.9",
+      "local_path": "vendor/lunr.min.js",
+      "source_url": "https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js",
+      "bytes": 0,
+      "sha256": "PENDING_SYNC_RUN"
+    },
+    {
+      "id": "dompurify",
+      "name": "DOMPurify",
+      "version": "3.4.17",
+      "local_path": "vendor/dompurify.min.js",
+      "source_url": "https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.4.17/purify.min.js",
+      "bytes": 0,
+      "sha256": "PENDING_SYNC_RUN"
+    },
+    {
+      "id": "marked",
+      "name": "Marked",
+      "version": "15.0.7",
+      "local_path": "vendor/marked.min.js",
+      "source_url": "https://cdnjs.cloudflare.com/ajax/libs/marked/15.0.7/marked.min.js",
+      "bytes": 0,
+      "sha256": "PENDING_SYNC_RUN"
+    },
+    {
+      "id": "three-core",
+      "name": "Three.js Core ESM",
+      "version": "0.186.1",
+      "local_path": "vendor/three/three.module.js",
+      "source_url": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "bytes": 0,
+      "sha256": "PENDING_SYNC_RUN"
+    },
+    {
+      "id": "three-orbit-controls",
+      "name": "Three.js OrbitControls",
+      "version": "0.186.1",
+      "local_path": "vendor/three/addons/controls/OrbitControls.js",
+      "source_url": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/controls/OrbitControls.js",
+      "bytes": 0,
+      "sha256": "PENDING_SYNC_RUN"
+    },
+    {
+      "id": "three-gltf-loader",
+      "name": "Three.js GLTFLoader",
+      "version": "0.186.1",
+      "local_path": "vendor/three/addons/loaders/GLTFLoader.js",
+      "source_url": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/loaders/GLTFLoader.js",
+      "bytes": 0,
+      "sha256": "PENDING_SYNC_RUN"
+    },
+    {
+      "id": "three-buffer-geometry-utils",
+      "name": "Three.js BufferGeometryUtils",
+      "version": "0.186.1",
+      "local_path": "vendor/three/addons/utils/BufferGeometryUtils.js",
+      "source_url": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/utils/BufferGeometryUtils.js",
+      "bytes": 0,
+      "sha256": "PENDING_SYNC_RUN"
+    },
+    {
+      "id": "three-skeleton-utils",
+      "name": "Three.js SkeletonUtils",
+      "version": "0.186.1",
+      "local_path": "vendor/three/addons/utils/SkeletonUtils.js",
+      "source_url": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/utils/SkeletonUtils.js",
+      "bytes": 0,
+      "sha256": "PENDING_SYNC_RUN"
+    }
+  ]
+}
