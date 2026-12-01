@@ -1,0 +1,139 @@
+/* dist/carrd-checkout-guard.css
+ * Scoped ARIA live region & checkout status styles for Carrd.co Pro Plus
+ * Repo: https://github.com/kr10o/carrd-chrome.git
+ * jsDelivr: https://cdn.jsdelivr.net/gh/kr10o/carrd-chrome@v1.0.0/dist/carrd-checkout-guard.css
+ */
+
+#carrd-checkout-live.ccg-live-host {
+  --ccg-font: inherit;
+  --ccg-radius: 10px;
+  --ccg-surface: rgba(5, 5, 8, 0.86);
+  --ccg-text: #f3f6fb;
+  --ccg-border: rgba(255, 255, 255, 0.14);
+  --ccg-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+
+  --ccg-pending-bg: rgba(56, 189, 248, 0.12);
+  --ccg-pending-border: rgba(56, 189, 248, 0.48);
+  --ccg-pending-dot: #38bdf8;
+
+  --ccg-success-bg: rgba(16, 185, 129, 0.14);
+  --ccg-success-border: rgba(16, 185, 129, 0.5);
+  --ccg-success-dot: #10b981;
+
+  --ccg-error-bg: rgba(239, 68, 68, 0.14);
+  --ccg-error-border: rgba(239, 68, 68, 0.55);
+  --ccg-error-dot: #ef4444;
+
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin-top: 0.85rem;
+  font-family: var(--ccg-font);
+  color: var(--ccg-text);
+}
+
+#carrd-checkout-live.ccg-live-host[data-theme="light"] {
+  --ccg-surface: rgba(255, 255, 255, 0.88);
+  --ccg-text: #0f172a;
+  --ccg-border: rgba(15, 23, 42, 0.12);
+  --ccg-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+
+  --ccg-pending-bg: rgba(14, 165, 233, 0.1);
+  --ccg-pending-border: rgba(14, 165, 233, 0.4);
+  --ccg-pending-dot: #0284c7;
+
+  --ccg-success-bg: rgba(16, 185, 129, 0.1);
+  --ccg-success-border: rgba(16, 185, 129, 0.42);
+  --ccg-success-dot: #059669;
+
+  --ccg-error-bg: rgba(239, 68, 68, 0.1);
+  --ccg-error-border: rgba(239, 68, 68, 0.45);
+  --ccg-error-dot: #dc2626;
+}
+
+#carrd-checkout-live.ccg-live-host *,
+#carrd-checkout-live.ccg-live-host *::before,
+#carrd-checkout-live.ccg-live-host *::after {
+  box-sizing: border-box;
+}
+
+#carrd-checkout-live .ccg-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: var(--ccg-radius);
+  border: 1px solid var(--ccg-border);
+  background: var(--ccg-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--ccg-shadow);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--ccg-text);
+  transition: background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+}
+
+#carrd-checkout-live .ccg-banner:empty {
+  display: none;
+}
+
+#carrd-checkout-live .ccg-banner::before {
+  content: "";
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ccg-pending-dot);
+}
+
+#carrd-checkout-live[data-state="pending"] .ccg-banner--polite {
+  background: var(--ccg-pending-bg);
+  border-color: var(--ccg-pending-border);
+}
+
+#carrd-checkout-live[data-state="pending"] .ccg-banner--polite::before {
+  background: var(--ccg-pending-dot);
+  animation: ccg-pulse 1.2s ease-in-out infinite;
+}
+
+#carrd-checkout-live[data-state="success"] .ccg-banner--polite {
+  background: var(--ccg-success-bg);
+  border-color: var(--ccg-success-border);
+}
+
+#carrd-checkout-live[data-state="success"] .ccg-banner--polite::before {
+  background: var(--ccg-success-dot);
+}
+
+#carrd-checkout-live[data-state="error"] .ccg-banner--alert {
+  background: var(--ccg-error-bg);
+  border-color: var(--ccg-error-border);
+}
+
+#carrd-checkout-live[data-state="error"] .ccg-banner--alert::before {
+  background: var(--ccg-error-dot);
+}
+
+@keyframes ccg-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #carrd-checkout-live .ccg-banner {
+    transition: none;
+  }
+  #carrd-checkout-live[data-state="pending"] .ccg-banner--polite::before {
+    animation: none;
+  }
+}
